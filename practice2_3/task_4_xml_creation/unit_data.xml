@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Units>
+  <Unit>
+    <Name>Training A</Name>
+    <Quantity>24</Quantity>
+    <Status>Active</Status>
+  </Unit>
+  <Unit>
+    <Name>Training B</Name>
+    <Quantity>18</Quantity>
+    <Status>Active</Status>
+  </Unit>
+  <Unit>
+    <Name>Training C</Name>
+    <Quantity>12</Quantity>
+    <Status>Inactive</Status>
+  </Unit>
+</Units>
