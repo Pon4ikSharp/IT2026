@@ -1,0 +1,20 @@
+ПРАКТИЧНА 2.5 — адміністрування PostgreSQL (VS Code)
+Джерело: https://github.com/RomanMykolaichuk/it2025/tree/main/Theme2/Practice25
+Навчальні бази: docs_admin_lab, docs_admin_restored, docs_admin_migrated.
+Виконувати лише на власному навчальному сервері. Не використовувати реальні дані.
+1. У VS Code встановити SQLTools і PostgreSQL Driver; відкрити цю папку.
+2. У PowerShell перевірити psql, pg_dump, pg_restore, createdb; за потреби додати PostgreSQL 19 bin до PATH:
+   $env:Path = "C:\Program Files\PostgreSQL\19\bin;" + $env:Path
+3. Запустити .\setup.ps1. Ввести пароль адміністратора і окремі паролі трьох LOGIN-ролей. Ролі глобальні: запускати лише один раз у чистому навчальному середовищі.
+4. Створити три SQLTools-підключення, не зберігати паролі у Git. Зберегти скріншоти підключення, таблиць, ролей.
+5. У терміналі (кожен запитує пароль відповідного користувача):
+   psql -h localhost -U lab25_analyst -d docs_admin_lab -f test_analyst.sql
+   psql -h localhost -U lab25_operator -d docs_admin_lab -f test_operator.sql
+   psql -h localhost -U lab25_auditor -d docs_admin_lab -f test_auditor.sql
+   Для заборонених дій очікується SQLSTATE 42501.
+6. Виконати psql -h localhost -U postgres -d docs_admin_lab -f 07_revoke.sql.
+   Як оператор перевірити UPDATE (має бути 42501); у разі несподіваного успіху скасувати транзакцію.
+   Потім psql -h localhost -U postgres -d docs_admin_lab -f 08_restore_grant.sql.
+7. Запустити .\backup_restore.ps1. Скрипт створює custom та plain SQL dump, перелік об'єктів, SHA-256, окремі БД відновлення і міграції, порівняння кількостей/хешів і прав.
+8. Повторити test_analyst.sql, test_operator.sql, test_auditor.sql для docs_admin_restored та docs_admin_migrated, замінивши назву БД.
+9. Заповнити report.md фактичними результатами; додати власні скріншоти, без паролів. Архів передавати лише узгодженим способом.

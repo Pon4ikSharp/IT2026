@@ -1,0 +1,37 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity "Sources" as sources {
+  * source_id : INTEGER <<PK>>
+  --
+  * name : TEXT
+  * category : TEXT
+  * status : TEXT
+}
+entity "Indicators" as indicators {
+  * indicator_id : INTEGER <<PK>>
+  --
+  * name : TEXT
+  * unit : TEXT
+  * threshold : REAL
+}
+entity "Observations" as observations {
+  * observation_id : INTEGER <<PK>>
+  --
+  * source_id : INTEGER <<FK>>
+  * indicator_id : INTEGER <<FK>>
+  * observed_on : TEXT
+  * value : REAL
+}
+entity "Forecasts" as forecasts {
+  * forecast_id : INTEGER <<PK>>
+  --
+  * indicator_id : INTEGER <<FK>>
+  * forecast_on : TEXT
+  * predicted_value : REAL
+  * method : TEXT
+}
+sources ||--o{ observations : provides
+indicators ||--o{ observations : measures
+indicators ||--o{ forecasts : predicts
+@enduml

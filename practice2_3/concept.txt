@@ -1,0 +1,7 @@
+Тема: навчальний прототип ІАС для прогнозування узагальнених показників.
+Мета: зберігати спостереження, демонстраційні прогнози і попереджати про відхилення від порогів. Дані вигадані, не містять реальних оперативних відомостей.
+1. Sources — source_id, name, category, status.
+2. Indicators — indicator_id, name, unit, threshold.
+3. Observations — observation_id, source_id, indicator_id, observed_on, value.
+4. Forecasts — forecast_id, indicator_id, forecast_on, predicted_value, method.
+Зв'язки: джерело 1:N спостереження; показник 1:N спостереження; показник 1:N прогнози.

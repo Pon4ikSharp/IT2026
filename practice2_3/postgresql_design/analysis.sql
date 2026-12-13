@@ -1,0 +1,2 @@
+SELECT d.reg_no,d.title,p.name AS department,t.name AS type FROM training.documents d JOIN training.departments p USING(department_id) JOIN training.document_types t USING(type_id) ORDER BY d.document_id;
+SELECT d.reg_no, string_agg(t.name, ', ' ORDER BY t.name) AS tags FROM training.documents d JOIN training.document_tags dt USING(document_id) JOIN training.tags t USING(tag_id) GROUP BY d.reg_no ORDER BY d.reg_no;

@@ -1,0 +1,4 @@
+backups/
+evidence/
+.env
+*.pgpass
