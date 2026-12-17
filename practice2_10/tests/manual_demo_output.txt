@@ -1,0 +1,10 @@
+Fresh schema
+STEP 1: [{"before_reports":1,"before_items":2}]
+STEP 2: P0001 Запис 3: unit_id 0 не існує
+STEP 3: {"before_reports":1,"after_reports":1,"before_items":2,"after_items":2,"atomicity_pass":true}
+STEP 4: [[{"added_reports":2,"added_items":4}],[{"report_id":5,"card":"ID: 5; код: DEMO-02; дата: 2026-12-17; напрямок: C; тип: SITREP; критичність: 1; тестові індикатори: 2; висновок: достатня повнота навчальних даних"},{"report_id":4,"card":"ID: 4; код: DEMO-01; дата: 2026-12-17; напрямок: C; тип: SITREP; критичність: 1; тестові індикатори: 2; висновок: достатня повнота навчальних даних"}],[{"missing_report":"Звіт ID 0 не знайдено"}]]
+Teacher schema
+STEP 1: [{"before_reports":20001,"before_items":100002}]
+STEP 2: P0001 Запис 3: unit_id 0 не існує
+STEP 3: {"before_reports":20001,"after_reports":20001,"before_items":100002,"after_items":100002,"atomicity_pass":true}
+STEP 4: [[{"added_reports":2,"added_items":4}],[{"report_id":20005,"card":"ID: 20005; код: DEMO-02; дата: 2026-12-17; напрямок: C; тип: SITREP; критичність: 1; тестові індикатори: 2; висновок: достатня повнота навчальних даних"},{"report_id":20004,"card":"ID: 20004; код: DEMO-01; дата: 2026-12-17; напрямок: C; тип: SITREP; критичність: 1; тестові індикатори: 2; висновок: достатня повнота навчальних даних"}],[{"missing_report":"Звіт ID 0 не знайдено"}]]
