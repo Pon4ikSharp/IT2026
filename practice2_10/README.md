@@ -6,6 +6,8 @@
 
 ## 1. Матеріали викладача і відповідність завданню
 
+- [Завдання_Т2_З10.docx](https://github.com/RomanMykolaichuk/it2025/blob/main/Theme2/Practice28/2026/2_8/%D0%97%D0%B0%D0%B2%D0%B4%D0%B0%D0%BD%D0%BD%D1%8F_%D0%A22_%D0%9710.docx) — офіційна умова заняття 10, варіант 3: FUNCTION, PROCEDURE, пакет із трьох звітів і доказ атомарності.
+
 - [Practice210/2026/task.md](https://github.com/RomanMykolaichuk/it2025/blob/main/Theme2/Practice210/2026/task.md) — методика: коротка картка звіту, один SELECT з JOIN та агрегацією, JSONB, процедура, перевірка дублікатів.
 - [Practice28/2026/creations.sql](https://github.com/RomanMykolaichuk/it2025/blob/main/Theme2/Practice28/2026/creations.sql) — навчальна структура oiaz.
 - [Practice28/2026/2_8/практика_2_8](https://github.com/RomanMykolaichuk/it2025/tree/main/Theme2/Practice28/2026/2_8) — CROSS JOIN, JOIN, GROUP BY та агрегати у прикладах.
@@ -21,6 +23,8 @@
 | sql/01_warning_seed.sql | Створення/адаптація схеми та детерміновані тестові дані |
 | sql/02_warning_routines.sql | fn_warning_threat_card(bigint), sp_process_warning_package(jsonb) |
 | sql/03_tcl_atomicity_test.sql | 9 автоматичних перевірок, TCL, SELECT count(*) |
+| sql/04_manual_demo.sql | Покроковий прямий CALL у VS Code, явна помилка, повторний count(*) і позитивний пакет |
+| tests/manual_demo_output.txt | Фактичний результат запуску блоків 04 на двох БД |
 | tests/verify.mjs | Додатковий запуск на вбудованому PostgreSQL, у тому числі прямий CALL |
 | tests/package.json | Фіксована версія PGlite |
 | tests/test_output.txt | Фактичний журнал двох запусків |
@@ -139,6 +143,8 @@ node verify.mjs /path/to/creations.sql
 Це створює незалежні тимчасові БД у пам'яті й не використовує робочу базу. Звичайний запуск трьох SQL-файлів у PostgreSQL через VS Code не потребує Node.js.
 
 ## 6. Практичний захист
+
+Для прямої демонстрації відкрийте `sql/04_manual_demo.sql` після виконання 01 і 02. Виділяйте й запускайте блоки STEP 1–4 окремо в одному підключенні з автокомітом (не обгортайте весь файл у транзакцію). STEP 2 навмисно спричиняє помилку `P0001`, STEP 3 має показати `atomicity_pass = true`, STEP 4 — `added_reports = 2`, `added_items = 4` і картки. Якщо клієнт вимкнув автокоміт і транзакція стала aborted, виконайте ROLLBACK та повторіть демонстрацію з STEP 1. Фактичний результат окремих SQL-викликів у PGlite: [tests/manual_demo_output.txt](tests/manual_demo_output.txt).
 
 1. Показати репозиторій, README, структуру JSON.
 2. Запустити файли 01 і 02, виконати SELECT з навчальної таблиці.
