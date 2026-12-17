@@ -29,6 +29,9 @@ ALTER TABLE oiaz.report_item DROP CONSTRAINT IF EXISTS report_item_metric_check;
 ALTER TABLE oiaz.report_item ADD CONSTRAINT report_item_metric_check
 CHECK (metric IN ('engagements','enemy_kia','enemy_eq','drone_mentions','ew_mentions',
                   'demo_a','demo_b','demo_c'));
+CREATE INDEX IF NOT EXISTS report_date_idx ON oiaz.report(report_date);
+CREATE INDEX IF NOT EXISTS report_dt_idx ON oiaz.report(report_dt);
+CREATE INDEX IF NOT EXISTS report_item_metric_idx ON oiaz.report_item(metric);
 CREATE INDEX IF NOT EXISTS report_item_report_idx ON oiaz.report_item(report_id);
 CREATE INDEX IF NOT EXISTS report_unit_dt_idx ON oiaz.report(unit_id, report_dt DESC);
 
