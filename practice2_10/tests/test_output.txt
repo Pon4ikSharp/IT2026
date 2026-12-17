@@ -1,0 +1,67 @@
+
+=== Fresh database ===
+PostgreSQL 19.0 (PGlite 0.6.3) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit
+
+01_warning_seed.sql
+Seed counts: {"reports":1,"items":2}
+
+02_warning_routines.sql
+
+03_tcl_atomicity_test.sql
+NOTICE: T1: Запис 3: unit_id 0 не існує
+NOTICE: PASS T1: обидві таблиці незмінні
+NOTICE: PASS T2: Пакет має бути JSON-масивом
+NOTICE: PASS T3: Пакет не може бути порожнім
+NOTICE: PASS T4: Запис 1: потрібно щонайменше два різні індикатори
+NOTICE: PASS T5: Запис 1: повторний індикатор demo_a
+NOTICE: PASS T6: ROLLBACK TO SAVEPOINT
+NOTICE: PASS T7: повний ROLLBACK
+NOTICE: PASS T8: +2 звіти, +4 індикатори після COMMIT
+NOTICE: PASS T9: картка та повідомлення про відсутній звіт
+{"test":"T1: atomicity","before_reports":1,"after_reports":1,"before_items":2,"after_items":2}
+{"test":"T6: before ROLLBACK TO","report_delta":1,"item_delta":2}
+{"test":"T6: after ROLLBACK TO","report_delta":0,"item_delta":0}
+{"test":"T7: before ROLLBACK","report_delta":1,"item_delta":2}
+{"test":"T7: after ROLLBACK","report_delta":0,"item_delta":0}
+{"test":"T8: after COMMIT","before_reports":1,"after_reports":3,"before_items":2,"after_items":6,"added_reports":2,"added_items":4}
+{"report_id":7,"warning_card":"ID: 7; код: DEMO-02; дата: 2026-12-17; напрямок: C; тип: SPOTREP; критичність: 1; тестові індикатори: 2; висновок: достатня повнота навчальних даних"}
+{"report_id":6,"warning_card":"ID: 6; код: DEMO-01; дата: 2026-12-17; напрямок: C; тип: SITREP; критичність: 1; тестові індикатори: 2; висновок: достатня повнота навчальних даних"}
+{"missing_report":"Звіт ID 0 не знайдено"}
+
+Direct CALL ERROR: P0001 Запис 3: unit_id 0 не існує
+Direct CALL counts: {"before":{"reports":3,"items":6},"after":{"reports":3,"items":6}}
+PASS: actual SQL error reached the client; no rows persisted.
+
+=== Compatibility with teacher creations.sql ===
+PostgreSQL 19.0 (PGlite 0.6.3) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit
+Teacher schema, before seed: {"reports":20000,"items":100000}
+
+01_warning_seed.sql
+Seed counts: {"reports":20001,"items":100002}
+
+02_warning_routines.sql
+
+03_tcl_atomicity_test.sql
+NOTICE: T1: Запис 3: unit_id 0 не існує
+NOTICE: PASS T1: обидві таблиці незмінні
+NOTICE: PASS T2: Пакет має бути JSON-масивом
+NOTICE: PASS T3: Пакет не може бути порожнім
+NOTICE: PASS T4: Запис 1: потрібно щонайменше два різні індикатори
+NOTICE: PASS T5: Запис 1: повторний індикатор demo_a
+NOTICE: PASS T6: ROLLBACK TO SAVEPOINT
+NOTICE: PASS T7: повний ROLLBACK
+NOTICE: PASS T8: +2 звіти, +4 індикатори після COMMIT
+NOTICE: PASS T9: картка та повідомлення про відсутній звіт
+{"test":"T1: atomicity","before_reports":20001,"after_reports":20001,"before_items":100002,"after_items":100002}
+{"test":"T6: before ROLLBACK TO","report_delta":1,"item_delta":2}
+{"test":"T6: after ROLLBACK TO","report_delta":0,"item_delta":0}
+{"test":"T7: before ROLLBACK","report_delta":1,"item_delta":2}
+{"test":"T7: after ROLLBACK","report_delta":0,"item_delta":0}
+{"test":"T8: after COMMIT","before_reports":20001,"after_reports":20003,"before_items":100002,"after_items":100006,"added_reports":2,"added_items":4}
+{"report_id":20007,"warning_card":"ID: 20007; код: DEMO-02; дата: 2026-12-17; напрямок: C; тип: SPOTREP; критичність: 1; тестові індикатори: 2; висновок: достатня повнота навчальних даних"}
+{"report_id":20006,"warning_card":"ID: 20006; код: DEMO-01; дата: 2026-12-17; напрямок: C; тип: SITREP; критичність: 1; тестові індикатори: 2; висновок: достатня повнота навчальних даних"}
+{"missing_report":"Звіт ID 0 не знайдено"}
+
+Direct CALL ERROR: P0001 Запис 3: unit_id 0 не існує
+Direct CALL counts: {"before":{"reports":20003,"items":100006},"after":{"reports":20003,"items":100006}}
+PASS: actual SQL error reached the client; no rows persisted.
